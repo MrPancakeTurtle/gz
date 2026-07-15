@@ -172,9 +172,14 @@ struct gz
   z64_angle_t           angle_best_matching;
   int16_t               angle_x;
   int16_t               angle_y;
+  uint16_t              angle_cl;
+  uint16_t              angle_cd;
+  uint16_t              angle_cr;
+  uint16_t              angle_cu;
   _Bool                 angle_use_min;
   uint16_t              angle_r_min;
   _Bool                 angle_use_input;
+  _Bool                 use_c;
   enum movie_state      movie_state;
   z64_controller_t      movie_input_start;
   struct vector         movie_input;
@@ -278,6 +283,7 @@ void          gz_vcont_get(int port, z64_input_t *input);
 
 void          gz_angle_finder(void);
 void          gz_angle_input_get(z64_input_t *input);
+void          gz_c_input_get(z64_input_t *input);
 
 void          gz_col_view(void);
 void          gz_hit_view(void);

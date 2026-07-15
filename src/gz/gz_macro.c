@@ -706,6 +706,66 @@ static int angle_y_proc(struct menu_item *item,
   return 1;
 }
 
+static int angle_cl_proc(struct menu_item *item,
+                               enum menu_callback_reason reason,
+                               void *data)
+{
+  if (reason == MENU_CALLBACK_SWITCH_ON)
+    gz.angle_cl = 1;
+  else if (reason == MENU_CALLBACK_SWITCH_OFF)
+    gz.angle_cl = 0;
+  else if (reason == MENU_CALLBACK_THINK) {
+    if (menu_checkbox_get(item) != gz.angle_cl)
+      menu_checkbox_set(item, gz.angle_cl);
+  }
+  return 0;
+}
+
+static int angle_cd_proc(struct menu_item *item,
+                               enum menu_callback_reason reason,
+                               void *data)
+{
+  if (reason == MENU_CALLBACK_SWITCH_ON)
+    gz.angle_cd = 1;
+  else if (reason == MENU_CALLBACK_SWITCH_OFF)
+    gz.angle_cd = 0;
+  else if (reason == MENU_CALLBACK_THINK) {
+    if (menu_checkbox_get(item) != gz.angle_cd)
+      menu_checkbox_set(item, gz.angle_cd);
+  }
+  return 0;
+}
+
+static int angle_cr_proc(struct menu_item *item,
+                               enum menu_callback_reason reason,
+                               void *data)
+{
+  if (reason == MENU_CALLBACK_SWITCH_ON)
+    gz.angle_cr = 1;
+  else if (reason == MENU_CALLBACK_SWITCH_OFF)
+    gz.angle_cr = 0;
+  else if (reason == MENU_CALLBACK_THINK) {
+    if (menu_checkbox_get(item) != gz.angle_cr)
+      menu_checkbox_set(item, gz.angle_cr);
+  }
+  return 0;
+}
+
+static int angle_cu_proc(struct menu_item *item,
+                               enum menu_callback_reason reason,
+                               void *data)
+{
+  if (reason == MENU_CALLBACK_SWITCH_ON)
+    gz.angle_cu = 1;
+  else if (reason == MENU_CALLBACK_SWITCH_OFF)
+    gz.angle_cu = 0;
+  else if (reason == MENU_CALLBACK_THINK) {
+    if (menu_checkbox_get(item) != gz.angle_cu)
+      menu_checkbox_set(item, gz.angle_cu);
+  }
+  return 0;
+}
+
 static int angle_use_min_proc(struct menu_item *item,
                                enum menu_callback_reason reason,
                                void *data)
@@ -761,6 +821,22 @@ static int angle_use_input_proc(struct menu_item *item,
   }
   return 0;
 }
+
+static int angle_use_c_proc(struct menu_item *item,
+                               enum menu_callback_reason reason,
+                               void *data)
+{
+  if (reason == MENU_CALLBACK_SWITCH_ON)
+    gz.use_c = 1;
+  else if (reason == MENU_CALLBACK_SWITCH_OFF)
+    gz.use_c = 0;
+  else if (reason == MENU_CALLBACK_THINK) {
+    if (menu_checkbox_get(item) != gz.use_c)
+      menu_checkbox_set(item, gz.use_c);
+  }
+  return 0;
+}
+
 
 static int gc_oob_chu_proc(struct menu_item *item,
                           enum menu_callback_reason reason,
@@ -1020,6 +1096,18 @@ struct menu *gz_macro_menu(void)
   menu_add_static(&menu_tools, 2, 7, "use input", 0xC0C0C0);
   menu_add_checkbox(&menu_tools, 13, 7, angle_use_input_proc, NULL);
 
+  menu_add_static(&menu_tools, 2, 8, "hold c-buttons", 0xC0C0C0);
+  menu_add_checkbox(&menu_tools, 13, 8, angle_use_c_proc, NULL);
+  menu_add_static(&menu_tools, 2, 9, "use c-left", 0xC0C0C0);
+  menu_add_checkbox(&menu_tools, 13, 9, angle_cl_proc, NULL);
+  menu_add_static(&menu_tools, 2, 10, "use c-down", 0xC0C0C0);
+  menu_add_checkbox(&menu_tools, 13, 10, angle_cd_proc, NULL);
+  menu_add_static(&menu_tools, 2, 11, "use c-right", 0xC0C0C0);
+  menu_add_checkbox(&menu_tools, 13, 11, angle_cr_proc, NULL);
+  menu_add_static(&menu_tools, 2, 12, "use c-up", 0xC0C0C0);
+  menu_add_checkbox(&menu_tools, 13, 12, angle_cu_proc, NULL);
+
+
   /* populate virtual pad menu */
   menu_vcont.selector = menu_add_submenu(&menu_vcont, 0, 0, NULL, "return");
   struct gfx_texture *t_buttons = resource_get(RES_ICON_BUTTONS);
@@ -1071,6 +1159,19 @@ void gz_angle_input_get(z64_input_t *input)
   input->adjusted_x = zu_adjust_joystick(input->raw.x);
   input->adjusted_y = zu_adjust_joystick(input->raw.y);
 }
+
+void gz_c_input_get(z64_input_t *input)
+{
+  input->raw_prev = input->raw;
+  input->status_prev = input->status;
+
+  input->raw.cl = gz.angle_cl;
+  input->raw.cd = gz.angle_cd; 
+  input->raw.cr = gz.angle_cr;
+  input->raw.cu = gz.angle_cu;
+
+}
+
 
 void gz_vcont_set(int port, _Bool plugged, z64_controller_t *cont)
 {

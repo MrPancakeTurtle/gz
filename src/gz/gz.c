@@ -615,6 +615,8 @@ HOOK void input_hook(void)
       mask_input(&zi[0]);
       if (gz.angle_enable && gz.angle_use_input)
           gz_angle_input_get(&zi[0]);
+      else if (gz.angle_enable && gz.use_c)
+          gz_c_input_get(&zi[0]);
       else
       {
         for (int i = 0; i < 4; ++i)
@@ -1164,6 +1166,7 @@ static void init(void)
   gz.angle_use_min = 0;
   gz.angle_r_min = 59;
   gz.angle_use_input = 0;
+  gz.use_c = 0;
   gz.z_input_mask.pad = BUTTON_L | BUTTON_D_RIGHT | BUTTON_D_LEFT |
                         BUTTON_D_DOWN | BUTTON_D_UP;
   gz.z_input_mask.x = 0;
