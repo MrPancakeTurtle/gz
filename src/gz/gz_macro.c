@@ -1096,16 +1096,16 @@ struct menu *gz_macro_menu(void)
   menu_add_static(&menu_tools, 2, 7, "use input", 0xC0C0C0);
   menu_add_checkbox(&menu_tools, 13, 7, angle_use_input_proc, NULL);
 
-  menu_add_static(&menu_tools, 2, 8, "hold c-buttons", 0xC0C0C0);
-  menu_add_checkbox(&menu_tools, 13, 8, angle_use_c_proc, NULL);
-  menu_add_static(&menu_tools, 2, 9, "use c-left", 0xC0C0C0);
-  menu_add_checkbox(&menu_tools, 13, 9, angle_cl_proc, NULL);
-  menu_add_static(&menu_tools, 2, 10, "use c-down", 0xC0C0C0);
-  menu_add_checkbox(&menu_tools, 13, 10, angle_cd_proc, NULL);
-  menu_add_static(&menu_tools, 2, 11, "use c-right", 0xC0C0C0);
-  menu_add_checkbox(&menu_tools, 13, 11, angle_cr_proc, NULL);
-  menu_add_static(&menu_tools, 2, 12, "use c-up", 0xC0C0C0);
-  menu_add_checkbox(&menu_tools, 13, 12, angle_cu_proc, NULL);
+  menu_add_static(&menu_tools, 2, 9, "hold c-buttons", 0xC0C0C0);
+  menu_add_checkbox(&menu_tools, 20, 9, angle_use_c_proc, NULL);
+  menu_add_static(&menu_tools, 2, 10, "use c-left", 0xC0C0C0);
+  menu_add_checkbox(&menu_tools, 20, 10, angle_cl_proc, NULL);
+  menu_add_static(&menu_tools, 2, 11, "use c-down", 0xC0C0C0);
+  menu_add_checkbox(&menu_tools, 20, 11, angle_cd_proc, NULL);
+  menu_add_static(&menu_tools, 2, 12, "use c-right", 0xC0C0C0);
+  menu_add_checkbox(&menu_tools, 20, 12, angle_cr_proc, NULL);
+  menu_add_static(&menu_tools, 2, 13, "use c-up", 0xC0C0C0);
+  menu_add_checkbox(&menu_tools, 20, 13, angle_cu_proc, NULL);
 
 
   /* populate virtual pad menu */
