@@ -615,7 +615,7 @@ HOOK void input_hook(void)
       mask_input(&zi[0]);
       if (gz.angle_enable && gz.angle_use_input)
           gz_angle_input_get(&zi[0]);
-      else if (gz.angle_enable && gz.use_c)
+      else if (gz.use_c)
           gz_c_input_get(&zi[0]);
       else
       {
